@@ -34,6 +34,17 @@ h1{font-family:"Libre Caslon Text",serif;font-size:clamp(28px,4vw,40px);margin:0
 .btn.ghost{background:#fff;color:#211a13;border:1px solid #d9cdb8}
 .btn.small{padding:8px 13px;font-size:13.5px;min-height:38px}
 .btn:disabled{opacity:.45;cursor:default}
+a.btn{display:inline-block;text-decoration:none;text-align:center}
+.book-side{width:100%;margin-top:16px}
+.tour{background:#211a13;color:#efe6d8;border-radius:16px;padding:20px;margin-bottom:24px}
+.tour-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.tour h2{font-family:"Libre Caslon Text",serif;font-size:23px;margin:0 0 5px;line-height:1.2}
+.tour p{margin:0;color:#cbb894;font-size:14px;line-height:1.55;max-width:620px}
+.tour-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.tour-step{background:#2c2117;border:1px solid #4a3823;color:#efe6d8;border-radius:12px;padding:13px 14px;text-align:left;font-weight:700;line-height:1.35}
+.tour-step:hover{border-color:#b07d3c;background:#36281a}
+.tour-step span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b07d3c;color:#fff;font-size:13px;margin-bottom:8px}
+.tour-step small{display:block;color:#cbb894;font-weight:500;margin-top:3px;line-height:1.45}
 .screen{display:none}.screen.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
@@ -86,16 +97,6 @@ textarea{min-height:90px;resize:vertical}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #efe7d7;vertical-align:top}
 th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a63}
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tier{background:#fff;border:1px solid #e3d8c4;border-radius:16px;padding:22px}
-.tier.hot{border:2px solid #b07d3c}
-.tier .amt{font-family:"Libre Caslon Text",serif;font-size:34px;margin:8px 0}
-.tier ul{margin:12px 0 0;padding-left:18px;line-height:1.75;font-size:14.5px;color:#4a3f30}
-.steps{counter-reset:s;list-style:none;margin:0;padding:0}
-.steps li{counter-increment:s;padding:14px 0 14px 52px;position:relative;border-bottom:1px solid #efe7d7;line-height:1.55}
-.steps li:last-child{border-bottom:0}
-.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:50%;background:#211a13;color:#fff;display:grid;place-items:center;font-weight:800}
-.steps b{display:block}
 .say{background:#fbf7ee;border:1px solid #ecd9b8;border-radius:12px;padding:14px 16px;font-style:italic;line-height:1.6;margin:10px 0}
 #toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#211a13;color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:min(92vw,520px);text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.28)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -115,15 +116,16 @@ th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a63}
  .side-foot{display:none}.demo-tag{margin:10px 0 12px}
  main{padding:20px 16px 70px}
  .stats{grid-template-columns:1fr 1fr}.grid2,.inbox{grid-template-columns:1fr}
- .pieces{grid-template-columns:1fr 1fr}.price-grid{grid-template-columns:1fr}
+ .pieces{grid-template-columns:1fr 1fr}
 }
-@media(max-width:560px){.pieces{grid-template-columns:1fr}.f2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.tour-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pieces{grid-template-columns:1fr}.f2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.tour{padding:17px}.tour .btn{width:100%}}
 </style></head>
 <body>
 <div class="app">
 <aside class="side">
   <div class="brand">DealerDesk<small>by InsightWeave</small></div>
-  <div><span class="demo-tag">Sales demo</span></div>
+  <div><span class="demo-tag">Live demo</span></div>
   <nav class="nav" id="nav">
     <button data-s="dash" class="on">Dashboard</button>
     <button data-s="inv">Inventory <span class="n" id="navInv">6</span></button>
@@ -133,11 +135,24 @@ th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a63}
     <button data-s="consign">Sell or consign</button>
     <button data-s="alerts">New arrivals alerts</button>
     <button data-s="delivery">Delivery quote</button>
-    <button data-s="plan">Product plan</button>
   </nav>
-  <div class="side-foot"><b>Harbour and Vine Antiques</b><br>Sample dealer account for the demo. Every button works. Nothing leaves this page.</div>
+  <a class="btn brass book-side" href="mailto:mayowa@insightweave.net?subject=DealerDesk%20demo">Book a 15 minute call</a>
+  <div class="side-foot"><b>Demo with sample data</b><br>Harbour and Vine Antiques is a sample dealer account. Every button works, and nothing you try here is real or leaves this page.</div>
 </aside>
 <main>
+<div class="tour" aria-label="Guided tour">
+  <div class="tour-top">
+    <div><h2>Try DealerDesk in four steps</h2>
+    <p>Demo with sample data for a sample dealer, Harbour and Vine Antiques. Tap each step in order, or explore freely. Nothing you do here is real.</p></div>
+    <a class="btn brass" href="mailto:mayowa@insightweave.net?subject=DealerDesk%20demo">Book a 15 minute call</a>
+  </div>
+  <div class="tour-steps">
+    <button class="tour-step" onclick="go('add')"><span>1</span>Add a piece<small>List once, publish everywhere.</small></button>
+    <button class="tour-step" onclick="openEnq(1)"><span>2</span>Open an enquiry<small>Every channel, tied to the piece.</small></button>
+    <button class="tour-step" onclick="openEnq(1)"><span>3</span>Hold and deposit<small>Place a 48 hour hold, send the deposit link.</small></button>
+    <button class="tour-step" onclick="go('inv')"><span>4</span>Mark sold<small>One tap clears every channel.</small></button>
+  </div>
+</div>
 <!-- DASHBOARD -->
 <section class="screen on" id="s-dash">
   <div class="top"><div><h1>Good morning, Harbour and Vine</h1>
@@ -154,13 +169,9 @@ th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a63}
       <div id="attention"></div>
     </div>
     <div>
-      <div class="card"><h2>Run the 7 minute demo</h2><p class="muted">For Mayowa on a sales call. Follow the order, each step is one tap away.</p>
-      <ol class="steps" style="font-size:14.5px">
-        <li><b>List once</b>Add a piece and publish everywhere.</li>
-        <li><b>Enquiry lands</b>Open the inbox, reply, place a hold.</li>
-        <li><b>Sold in store</b>Mark sold and watch every channel clear.</li>
-      </ol>
-      <button class="btn" onclick="go('plan')">Open full demo outline</button></div>
+      <div class="card"><h2>Want this for your shop?</h2><p class="muted">Book a 15 minute call and we will walk through how DealerDesk would work with your stock, your channels and your enquiries. No pressure, and no setup needed to look around this demo first.</p>
+      <a class="btn brass" href="mailto:mayowa@insightweave.net?subject=DealerDesk%20demo">Book a 15 minute call</a>
+      <p class="muted" style="margin-bottom:0">Demo note: all names, pieces and prices on this page are sample data.</p></div>
       <div class="card"><h2>Channels connected</h2><p class="muted">Listings stay in sync. A sale or hold updates all five.</p>
       <p><span class="chan">Website</span><span class="chan">Chairish</span><span class="chan">1stDibs</span><span class="chan">Etsy</span><span class="chan">Instagram</span></p></div>
     </div>
@@ -267,82 +278,6 @@ th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a63}
     </form>
     <div class="card" id="delResult"><h2>Quote</h2><p class="muted">Run a quote to see what the buyer sees, and what lands in the enquiry thread.</p></div>
   </div>
-</section>
-<!-- PRODUCT PLAN -->
-<section class="screen" id="s-plan">
-  <div class="top"><div><h1>DealerDesk product plan</h1><p class="sub">Built from patterns across 48 antique and vintage dealer websites reviewed in December 2026. The demo above is the sales tool. This page is the plan behind it.</p></div>
-  <button class="btn ghost" id="copyPlan">Copy plan summary</button></div>
-
-  <div class="card"><h2>The problem, in the dealer's words</h2>
-    <div class="say">"When a piece sells in the shop, it can sit on the website and Chairish for days. Then I spend my evening apologising to people who wanted it."</div>
-    <p class="muted">Repeated across the 48 sites: sold pieces still listed, placeholder and $0.00 prices, new arrivals buried, enquiries split across phone, email, Instagram and contact forms, consignment intake by emailed photos, multi-dealer malls with no searchable live stock, and delivery explained in long paragraphs instead of a flow.</p>
-    <table><tr><th>Pain seen</th><th>What it costs</th><th>DealerDesk answer</th></tr>
-    <tr><td>Stale and sold-out listings</td><td>Lost buyers, wasted replies, trust</td><td>One-tap sold, removed everywhere</td></tr>
-    <tr><td>Relisting the same piece 5 times</td><td>Hours a week of staff time</td><td>List once, publish everywhere</td></tr>
-    <tr><td>Enquiries in 5 inboxes</td><td>Slow replies, missed sales</td><td>One inbox tied to the piece</td></tr>
-    <tr><td>No hold system</td><td>Double-selling one-of-one pieces</td><td>48 hour hold with deposit link</td></tr>
-    <tr><td>Consign by email</td><td>Chasing photos, payout questions</td><td>Intake form, status and payout view</td></tr>
-    <tr><td>No new arrivals list</td><td>Best pieces sell to whoever walks in</td><td>Category alerts and a weekly drop</td></tr></table>
-  </div>
-
-  <h2 style="font-family:'Libre Caslon Text',serif;font-size:24px">Pricing</h2>
-  <div class="price-grid">
-    <div class="tier"><h3>Single shop</h3><div class="amt">$149<span style="font-size:15px"> / month</span></div><p class="muted">$499 one-time setup. We import your current stock and connect your channels.</p>
-    <ul><li>Up to 300 live pieces</li><li>Website, Chairish, 1stDibs, Etsy, Instagram</li><li>Enquiry inbox and holds</li><li>New arrivals alerts</li><li>Delivery quote flow</li></ul></div>
-    <div class="tier hot"><span class="pill p-new">Most dealers</span><h3 style="margin-top:8px">Shop plus consign</h3><div class="amt">$229<span style="font-size:15px"> / month</span></div><p class="muted">$699 setup. For dealers who buy and consign every week.</p>
-    <ul><li>Everything in Single shop</li><li>Sell to us and consign intake</li><li>Consignor status and payout view</li><li>Unlimited live pieces</li><li>Thursday drop email and post</li></ul></div>
-    <div class="tier"><h3>Antique mall</h3><div class="amt">$299<span style="font-size:15px"> / month</span></div><p class="muted">$999 setup. One searchable stock list across every vendor booth.</p>
-    <ul><li>Vendor accounts, 35 to 200 booths</li><li>Searchable live stock for the mall</li><li>Per-vendor enquiries and holds</li><li>Monthly vendor payout report</li></ul></div>
-  </div>
-  <p class="muted">Managed service, not software you hand over. InsightWeave sets it up, imports stock, and supports it. That is the recurring revenue, and it is why dealers say yes: no new system for staff to learn alone. First 5 founding dealers: setup fee waived in exchange for a testimonial and a case study.</p>
-  <p class="muted"><b>Sell it honestly:</b> the wedge is the single shop: enquiries, holds and new arrivals. Mall booth, register and consignor payout software already has established incumbents, so the mall tier is a later phase, not the opening pitch. Some marketplaces, 1stDibs included, have no public API for this, so Phase 1 prepares listings and InsightWeave runs sync behind the scenes where a channel cannot be automated. Never promise instant sync everywhere until a channel is proven.</p>
-
-  <div class="grid2">
-    <div class="card"><h2>Demo outline, 7 minutes</h2><p class="muted">Run it live on the call, in this order. Let the dealer pick the piece.</p>
-      <ol class="steps">
-        <li><b>Open on their pain (1 min)</b>Ask the discovery question below. Show the dashboard stale listings.</li>
-        <li><b>List once (2 min)</b>Add a piece, publish everywhere, show the category alert firing.</li>
-        <li><b>Enquiry to hold (2 min)</b>Open the inbox, reply, place the 48 hour hold, send the deposit link.</li>
-        <li><b>Sold in store (1 min)</b>Mark sold and let them watch every channel clear.</li>
-        <li><b>Consign and delivery (1 min)</b>Show intake accept and a delivery quote.</li>
-        <li><b>Close</b>Founding dealer offer, setup date, stock import handled by InsightWeave.</li>
-      </ol></div>
-    <div>
-      <div class="card"><h2>Discovery questions</h2>
-        <div class="say">"When a piece sells in the shop, how long before it comes off the website and Chairish, and where do enquiries land?"</div>
-        <p class="muted">Then, only if they engage:</p>
-        <ul style="line-height:1.8;font-size:14.5px;margin:0;padding-left:18px">
-          <li>How many places do you list each piece, and who does it?</li>
-          <li>What happens today when two people want the same piece?</li>
-          <li>How do people offer you pieces to buy or consign?</li>
-          <li>How do your best collectors hear about new arrivals?</li>
-          <li>What is one sold piece worth to you, on average?</li>
-        </ul>
-        <p class="muted">The last answer prices the product. One saved sale a month covers the fee.</p></div>
-      <div class="card"><h2>Objections</h2>
-        <p class="muted"><b>"We already have a website."</b> Keep it. DealerDesk feeds it and keeps it true.</p>
-        <p class="muted"><b>"My staff will not use it."</b> One screen, one tap to mark sold. We train them on setup day.</p>
-        <p class="muted"><b>"Chairish already does this."</b> Chairish covers Chairish. Your shop floor, website and Instagram still disagree.</p>
-        <p class="muted"><b>"Too expensive."</b> Compare it to one lost sale, or five hours of relisting a week.</p></div>
-    </div>
-  </div>
-
-  <div class="card"><h2>Build roadmap</h2>
-    <table><tr><th>Phase</th><th>Scope</th><th>Gate before building</th></tr>
-    <tr><td><b>0. Sell the demo</b><br><span class="muted">Now</span></td><td>This clickable demo, redesign concept as the door opener, discovery calls with the 48 prospects.</td><td>5 to 10 owner calls booked.</td></tr>
-    <tr><td><b>1. Concierge MVP</b><br><span class="muted">Weeks 1 to 4 after first yes</span></td><td>Inventory, publish to website plus prepared marketplace listings, enquiry inbox, holds, mark sold. InsightWeave runs sync manually behind the scenes where a channel has no API.</td><td>3 dealers paying, or 1 mall.</td></tr>
-    <tr><td><b>2. Consign and alerts</b><br><span class="muted">Month 2 to 3</span></td><td>Intake form, consignor portal, payout reports, category alerts, Thursday drop.</td><td>Phase 1 dealers renew month 2.</td></tr>
-    <tr><td><b>3. Mall edition</b><br><span class="muted">Month 4 plus</span></td><td>Vendor accounts, searchable mall stock, per-vendor payouts.</td><td>One mall signed as design partner.</td></tr></table>
-    <p class="muted"><b>Validation rule:</b> if 3 or more of the first 10 owners describe the same pain and ask what it costs, build Phase 1. If they only want the website, sell the website and keep DealerDesk as the upsell. Do not build Phase 2 or 3 on hope.</p>
-  </div>
-
-  <div class="card"><h2>What success looks like at 90 days</h2>
-    <div class="stats" style="margin:10px 0 0">
-      <div class="stat"><div class="k">Paying dealers</div><div class="v">5</div><div class="d">Founding cohort from the 48 prospects.</div></div>
-      <div class="stat"><div class="k">Monthly recurring</div><div class="v">$745+</div><div class="d">At Single shop pricing, before upsells.</div></div>
-      <div class="stat"><div class="k">Setup fees</div><div class="v">Waived</div><div class="d">Traded for testimonials and case studies.</div></div>
-      <div class="stat"><div class="k">Proof point</div><div class="v">1</div><div class="d">Dealer story: hours saved, sales not lost.</div></div>
-    </div></div>
 </section>
 </main></div>
 
@@ -568,14 +503,6 @@ $("delForm").onsubmit=function(e){e.preventDefault();
   +"<tr><td>Access</td><td>"+money(stairs)+"</td></tr></table>"
   +'<p class="muted">Estimated 5 to 9 business days, insured, blanket wrapped. This quote attaches to the enquiry thread so the dealer sees exactly what the buyer was told.</p>'
   +'<button class="btn brass" onclick="toast(\'Delivery requested. The shipper and the dealer both have the details.\')">Request this delivery</button>';};
-/* Copy plan */
-$("copyPlan").onclick=function(){
- var txt="DealerDesk by InsightWeave. Inventory, enquiry and hold system for antique and vintage dealers.\n"
- +"List once, publish everywhere (Website, Chairish, 1stDibs, Etsy, Instagram). One enquiry inbox tied to the piece. 48 hour holds with deposit links. One-tap mark sold removes the piece from every channel. Sell or consign intake with payout status. New arrivals alerts by category. Delivery quote flow.\n"
- +"Pricing: Single shop $149/month plus $499 setup. Shop plus consign $229/month plus $699 setup. Antique mall $299/month plus $999 setup. First 5 founding dealers: setup waived for a testimonial.\n"
- +"Validation: 5 to 10 owner calls from the 48 reviewed prospects. If 3 or more describe the same pain and ask the price, build Phase 1. Demo: list, enquiry to hold, mark sold, consign, delivery, close. 7 minutes.";
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("Plan summary copied. Paste it into an email or doc.")},function(){toast("Copy was blocked by the browser. The plan is on this page to screenshot.")});}
- else toast("Copy is not available here. The plan is on this page to screenshot.");};
 function renderAll(){renderStats();renderPieces();renderEnqs();renderHolds();renderConsigns();renderAlerts();renderDeliveryOptions()}
 renderChanToggles();renderAll();
 </script>
